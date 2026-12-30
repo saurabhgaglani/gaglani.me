@@ -1,13 +1,36 @@
-import { useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import Navbar from './Navbar';
 import Hero from './Hero';
 import Projects from './Projects';
+import Blog, { PREFAIL_POST } from './Blog';
+import PrefailArticle from './PrefailArticle';
 import About from './About';
 import Highlights from './Highlights';
 import Links from './Links';
 
+function subscribeToHash(callback) {
+  window.addEventListener('hashchange', callback);
+  return () => window.removeEventListener('hashchange', callback);
+}
+
+function getHash() {
+  return window.location.hash;
+}
+
 export default function App() {
   const [dark, setDark] = useState(false);
+  const hash = useSyncExternalStore(subscribeToHash, getHash);
+  const isArticle = hash === PREFAIL_POST.href;
+
+  useEffect(() => {
+    document.title = isArticle ? `${PREFAIL_POST.title} | Saurabh Gaglani` : 'Saurabh Gaglani';
+
+    if (isArticle) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+    }
+  }, [hash, isArticle]);
 
   const toggleDark = () => {
     setDark(d => {
@@ -20,12 +43,17 @@ export default function App() {
     <>
       <Navbar dark={dark} onToggleDark={toggleDark} />
       <div id="top" className="max-w-2xl mx-auto px-6 pt-24 flex flex-col min-h-screen">
-        <div className="flex-1">
-          <Hero />
-          <div id="projects"><Projects /></div>
-          <div id="about"><About /></div>
-          <div id="highlights"><Highlights /></div>
-        </div>
+        <main className="flex-1">
+          {isArticle ? <PrefailArticle /> : (
+            <>
+              <Hero />
+              <div id="projects"><Projects /></div>
+              <div id="blog"><Blog /></div>
+              <div id="about"><About /></div>
+              <div id="highlights"><Highlights /></div>
+            </>
+          )}
+        </main>
         <div id="links"><Links /></div>
       </div>
     </>

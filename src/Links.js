@@ -7,8 +7,8 @@ const LINKS = [
 
 export default function Links() {
   return (
-    <footer className="border-t border-gray-100 pt-6 pb-12 flex items-center justify-between">
-      <div className="flex gap-6">
+    <footer className="border-t border-gray-100 dark:border-gray-800 pt-6 pb-12 flex flex-wrap gap-4 items-center justify-between">
+      <div className="flex flex-wrap gap-4 sm:gap-6">
         {LINKS.map(link => (
           <a key={link.label} href={link.url} className="nav-link text-sm text-gray-500 transition-colors" target="_blank" rel="noopener noreferrer">
             {link.label}
