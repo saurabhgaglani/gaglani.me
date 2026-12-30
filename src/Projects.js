@@ -3,7 +3,7 @@ import ProjectCard from './ProjectCard';
 const PROJECTS = [
   {
     name: "RAG insurance denial precedent checker",
-    description: "Tile-based role-playing game with procedural generation, combat system, and inventory management.",
+    description: "AI-powered tool that compares health insurance denial letters with relevant policies and clinical guidelines, then drafts citation-backed appeals.",
     tech: "React, Typescript, Python, MongoDB Vector Search, RAG, BERT, Gemini",
     githubUrl: "https://github.com/saurabhgaglani/RAG-dhmc-precedent-checker",
     videoUrl: "https://youtu.be/IhvoJGw5kTU",
