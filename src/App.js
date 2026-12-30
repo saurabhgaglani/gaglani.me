@@ -20,13 +20,20 @@ function getHash() {
 export default function App() {
   const [dark, setDark] = useState(false);
   const hash = useSyncExternalStore(subscribeToHash, getHash);
-  const isArticle = hash === PREFAIL_POST.href;
+  const isArticle = hash === PREFAIL_POST.href || hash.startsWith(`${PREFAIL_POST.href}/`);
 
   useEffect(() => {
     document.title = isArticle ? `${PREFAIL_POST.title} | Saurabh Gaglani` : 'Saurabh Gaglani';
 
     if (isArticle) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      const sectionId = hash.slice(PREFAIL_POST.href.length + 1);
+      const section = document.getElementById(sectionId);
+
+      if (section) {
+        section.scrollIntoView();
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
     } else if (hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView();
     }
@@ -41,8 +48,8 @@ export default function App() {
 
   return (
     <>
-      <Navbar dark={dark} onToggleDark={toggleDark} />
-      <div id="top" className="max-w-2xl mx-auto px-6 pt-24 flex flex-col min-h-screen">
+      <Navbar dark={dark} onToggleDark={toggleDark} isArticle={isArticle} />
+      <div id="top" className={`${isArticle ? 'max-w-2xl md:max-w-4xl xl:max-w-6xl' : 'max-w-2xl'} mx-auto px-6 pt-24 flex flex-col min-h-screen`}>
         <main className="flex-1">
           {isArticle ? <PrefailArticle /> : (
             <>

@@ -23,6 +23,14 @@ test('supports direct article links and navigating back to the blog', () => {
   expect(screen.getByTitle('myCobot 280 project collaboration video')).toHaveAttribute('src', expect.stringContaining('aPKAyMz0q7w?start=83'));
   expect(screen.getByRole('link', { name: /Back to blog/ })).toHaveAttribute('href', '#blog');
 
+  const resultsLink = screen.getByRole('link', { name: 'Experimental results' });
+  act(() => {
+    window.history.replaceState(null, '', resultsLink.getAttribute('href'));
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+  });
+  expect(screen.getByRole('heading', { name: 'What the experiments showed' })).toBeInTheDocument();
+  expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalled();
+
   act(() => {
     window.history.replaceState(null, '', '/#blog');
     window.dispatchEvent(new HashChangeEvent('hashchange'));

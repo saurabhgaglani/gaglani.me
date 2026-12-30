@@ -12,7 +12,7 @@ function ExternalLink({ href, children }) {
 
 function ResearchFigure({ src, alt, width, height, caption }) {
   return (
-    <figure className="my-6">
+    <figure className="my-6 md:my-8 md:max-w-2xl md:mx-auto">
       <img src={src} alt={alt} width={width} height={height} loading="lazy" className="w-full h-auto rounded border border-gray-200" />
       <figcaption className="text-sm text-gray-500 mt-2 leading-relaxed">{caption}</figcaption>
     </figure>
@@ -22,7 +22,7 @@ function ResearchFigure({ src, alt, width, height, caption }) {
 function DemoVideo({ id, title, start = 0 }) {
   const watchUrl = `https://www.youtube.com/watch?v=${id}${start ? `&t=${start}s` : ''}`;
   return (
-    <figure className="my-6">
+    <figure className="my-6 md:my-8">
       <iframe
         title={title}
         src={`https://www.youtube-nocookie.com/embed/${id}${start ? `?start=${start}` : ''}`}
@@ -45,24 +45,48 @@ const RESULTS = [
   { value: '37.7%', label: 'Estimated planning time saved' },
 ];
 
+const ARTICLE_SECTIONS = [
+  { id: 'mycobot-heading', label: 'Why the myCobot 280 Pi?' },
+  { id: 'prefail-heading', label: 'How PREFAIL works' },
+  { id: 'results-heading', label: 'Experimental results' },
+  { id: 'physical-heading', label: 'From simulation to hardware' },
+  { id: 'conclusion-heading', label: 'Accessible robotics' },
+  { id: 'further-reading-heading', label: 'Further reading' },
+];
+
+function ArticleContents() {
+  return (
+    <nav aria-label="On this page" className="hidden xl:block self-start sticky top-24 border-l border-gray-200 pl-5 text-sm">
+      <p className="font-semibold mb-4">On this page</p>
+      <ul className="space-y-3 leading-relaxed">
+        {ARTICLE_SECTIONS.map(({ id, label }) => (
+          <li key={id}>
+            <a href={`${PREFAIL_POST.href}/${id}`} className="nav-link text-gray-500 transition-colors">{label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 export default function PrefailArticle() {
   return (
-    <article className="mb-16">
-      <a href="#blog" className="nav-link text-sm text-gray-500 transition-colors">← Back to blog</a>
-      <header className="mt-6 mb-8">
+    <article className="blog-article mb-16 xl:grid xl:grid-cols-[minmax(0,1fr)_13rem] xl:gap-x-12">
+      <a href="#blog" className="nav-link text-sm text-gray-500 transition-colors xl:col-span-2 xl:justify-self-start">← Back to blog</a>
+      <header className="mt-6 mb-8 md:mb-12 md:max-w-4xl xl:col-span-2">
         <p className="text-sm text-gray-500 mb-3"><time dateTime={PREFAIL_POST.dateTime}>{PREFAIL_POST.date}</time> · Robotics &amp; AI</p>
-        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight grad-text mb-4">{PREFAIL_POST.title}</h1>
-        <p className="text-xl text-gray-600 leading-relaxed mb-4">Turning motion-planning failures into knowledge through my graduate research in collaboration with Elephant Robotics.</p>
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-tight grad-text mb-4">{PREFAIL_POST.title}</h1>
+        <p className="text-xl md:text-2xl md:max-w-3xl text-gray-600 leading-relaxed mb-4">Turning motion-planning failures into knowledge through my graduate research in collaboration with Elephant Robotics.</p>
         <p className="text-sm font-semibold">Saurabh Gaglani</p>
       </header>
 
-      <div className="space-y-5 leading-relaxed">
+      <div className="space-y-5 leading-relaxed md:text-lg md:leading-relaxed md:space-y-7 min-w-0">
         <p>Imagine asking a robot to pick up a water bottle. A language model can understand the request, identify the object, and propose an action. The difficult part is determining whether the robot can actually perform that action. Can its gripper hold the bottle? Can its joints reach the required pose? Is there enough room to approach and lift it?</p>
         <p>For my master’s project at California State University, Northridge, I wanted to find a way for robots to learn the answers to these questions from their own planning experience. The result was <strong>PREFAIL (Predictive Feasibility From Accumulated Introspective Logs)</strong>, a framework that learns to predict whether a manipulation task is likely to fail before running a full motion planner. The robot at the center of the project was Elephant Robotics’ myCobot 280 Pi.</p>
 
         <section className="pt-5" aria-labelledby="mycobot-heading">
           <h2 id="mycobot-heading" className="text-2xl font-semibold mb-4">Why I chose the myCobot 280 Pi</h2>
-          <div className="grid sm:grid-cols-2 gap-5 items-start mb-5">
+          <div className="grid sm:grid-cols-2 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-5 md:gap-8 items-start mb-5">
             <figure>
               <img src={PREFAIL_POST.image} alt="White myCobot 280 arm with adaptive gripper beside household objects on a tabletop" width="880" height="980" className="w-full h-auto rounded border border-gray-200" />
               <figcaption className="text-sm text-gray-500 mt-2">My desktop setup for pick-and-place experiments. From the graduate project, Fig. 6.</figcaption>
@@ -134,14 +158,15 @@ export default function PrefailArticle() {
         </section>
 
         <aside className="border-t border-gray-200 pt-6 mt-8">
-          <h2 className="text-xl font-semibold mb-3">Further reading</h2>
+          <h2 id="further-reading-heading" className="text-xl font-semibold mb-3">Further reading</h2>
           <ul className="space-y-3 text-sm leading-relaxed">
             <li><ExternalLink href={RESEARCH_URL}>PREFAIL: Predictive Feasibility From Accumulated Introspective Logs ↗</ExternalLink><p className="text-gray-500">Elephant Robotics’ research feature and link to the full paper. Saurabh Mahesh Gaglani, M.S. graduate project, CSUN, August 2026.</p></li>
             <li><ExternalLink href={PRODUCT_URL}>Explore the myCobot 280 Pi ↗</ExternalLink><p className="text-gray-500">Elephant Robotics’ six-axis desktop arm, specifications, and development ecosystem.</p></li>
           </ul>
         </aside>
       </div>
-      <span className="section-tail" />
+      <ArticleContents />
+      <span className="section-tail xl:col-span-2" />
     </article>
   );
 }

@@ -14,6 +14,16 @@ html {
   scroll-margin-top: 4rem;
 }
 
+.blog-article h2[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+@media (min-width: 768px) {
+  .blog-article section {
+    padding-top: 2rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
